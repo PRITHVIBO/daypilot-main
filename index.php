@@ -59,6 +59,7 @@
         <button data-view="insights" class="nav-item"><span class="nav-icon">◒</span>Insights</button>
         <button data-view="assistant" class="nav-item"><span class="nav-icon">AI</span>AI Assistant</button>
         <button data-view="connections" class="nav-item"><span class="nav-icon">↗</span>Connections</button>
+        <a href="workspace.php" class="nav-item"><span class="nav-icon">◒</span>Control Center</a>
         <button data-view="settings" class="nav-item"><span class="nav-icon">⚙</span>Settings</button>
       </nav>
       <div class="sidebar-bottom">
@@ -70,7 +71,7 @@
     <main class="main-shell">
       <header class="topbar">
         <div class="topbar-copy"><div class="eyebrow" id="viewEyebrow">TODAY</div><h1 id="viewTitle">Good morning.</h1><p id="viewSubtitle" class="top-subtitle">Capture, focus, finish, remember.</p></div>
-        <div class="top-actions"><span class="status-pill" id="networkBadge">Online</span><button id="quickCaptureBtn" class="secondary top-btn">+ Capture</button><button id="quickAddBtn" class="primary top-btn">+ Task</button></div>
+        <div class="top-actions"><span class="status-pill" id="networkBadge">Online</span><a class="secondary top-btn" href="workspace.php">Control Center</a><button id="quickCaptureBtn" class="secondary top-btn">+ Capture</button><button id="quickAddBtn" class="primary top-btn">+ Task</button></div>
       </header>
 
       <section id="toast" class="toast hidden"></section>
