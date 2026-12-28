@@ -8,6 +8,7 @@ return [
         'timezone' => 'Asia/Kolkata',
         'cookie_secure' => false,
     ],
+    'workflow' => ['owner_user_id' => getenv('DAYPILOT_WORKFLOW_OWNER_ID') ?: ''],
     'db' => [
         'host' => getenv('DB_HOST') ?: 'db',
         'port' => (int)(getenv('DB_PORT') ?: 3306),

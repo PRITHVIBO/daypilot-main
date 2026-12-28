@@ -16,6 +16,7 @@ if ($local && (PHP_SAPI !== 'cli-server' || ($_SERVER['REMOTE_ADDR'] ?? '') !== 
     exit('Local catalog is unavailable.');
 }
 $preview = $demo || $local;
+if ($preview && ($_GET['view'] ?? '') === 'daily') {http_response_code(404);exit;}
 $previewPath = $local ? 'workspace.php?mode=local' : 'workspace.php?mode=demo';
 $gateError = '';
 $allowed = false;
@@ -93,6 +94,17 @@ if ($local && ($_GET['snapshot'] ?? '') === '1') {
     readfile($snapshot);
     exit;
 }
+$workflowOwner = false;
+if (!$preview && $allowed) {
+    require_once __DIR__ . '/workflow_daily.php';
+    $workflowOwner = wf_owner($user, cfg('workflow.owner_user_id', ''));
+}
+if (($_GET['view'] ?? '') === 'daily') {
+    if (!$workflowOwner) {http_response_code(404);exit;}
+    define('DAYPILOT_WORKFLOW_VIEW',true);
+    require __DIR__ . '/views/workflow-owner.php';
+    exit;
+}
 function ui_escape(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
@@ -134,6 +146,7 @@ function ui_escape(string $value): string {
         <div class="actions">
           <a href="#catalog-title">View project catalog</a>
           <?php if (!$demo): ?><a href="#operations-title">View operations</a><?php endif; ?>
+          <?php if ($workflowOwner): ?><a href="workspace.php?view=daily">Daily Operations</a><?php endif; ?>
           <label for="days">Time range</label><select id="days"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30" selected>Last 30 days</option></select>
           <button type="button" id="refresh">Refresh</button>
         </div>
