@@ -2,7 +2,7 @@
 declare(strict_types=1);
 // Strict owner-only aggregate import. No credentials, app names, paths, commands or remote transport.
 function wf_owner(?array $user, mixed $configured): bool {
-    return is_string($configured) && preg_match('/^[a-f0-9-]{36}$/D',$configured) === 1
+    return is_string($configured) && preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/D',$configured) === 1
         && is_array($user) && is_string($user['id'] ?? null) && hash_equals($configured,$user['id']);
 }
 function wf_csrf(mixed $stored,mixed $provided): bool {
@@ -64,7 +64,7 @@ function wf_store(PDO $pdo,string $owner,array $report,DateTimeImmutable $clock)
     wf_require($sqlite || $pdo->getAttribute(PDO::ATTR_DRIVER_NAME)==='mysql','Unsupported database.');
     $pdo->beginTransaction();
     try {
-        $insert=$pdo->prepare(($sqlite?'INSERT OR IGNORE':'INSERT IGNORE').' INTO workflow_daily_reports(owner_id,report_day,captured_epoch,digest,payload,received_epoch) VALUES(?,?,?,?,?,?)');
+        $insert=$pdo->prepare(($sqlite?'INSERT OR IGNORE':'INSERT').' INTO workflow_daily_reports(owner_id,report_day,captured_epoch,digest,payload,received_epoch) VALUES(?,?,?,?,?,?)'.($sqlite?'':' ON DUPLICATE KEY UPDATE owner_id=owner_id'));
         $insert->execute([$owner,$report['day'],$capture,$digest,$body,$receipt]);$inserted=$insert->rowCount()===1;
         $q=$pdo->prepare('SELECT captured_epoch,digest,received_epoch FROM workflow_daily_reports WHERE owner_id=? AND report_day=?'.($sqlite?'':' FOR UPDATE'));
         $q->execute([$owner,$report['day']]);$old=$q->fetch(PDO::FETCH_ASSOC);if(!$old)throw new RuntimeException('Report store unavailable.');

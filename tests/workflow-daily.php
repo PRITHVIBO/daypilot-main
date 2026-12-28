@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+if (PHP_SAPI !== 'cli') {http_response_code(404);exit;}
 require __DIR__.'/../workflow_daily.php';
 function check($v,string $label): void {if(!$v)throw new RuntimeException('FAIL '.$label);echo "PASS $label\n";}
 function rejects(callable $f,string $label):void{try{$f();}catch(InvalidArgumentException|JsonException $e){check(true,$label);return;}throw new RuntimeException('Expected rejection: '.$label);}
