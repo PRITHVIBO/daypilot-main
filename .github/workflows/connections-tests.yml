@@ -39,6 +39,8 @@ jobs:
           find assets -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Tracker summaries and private-field exclusion
         run: node --test tests/*.test.js
+      - name: Offline durable workflow fixture tests
+        run: python3 -m unittest discover -s tests -p test_daily_workflow.py
       - name: PHP validation and alert rules
         run: php tests/connections-unit.php
       - name: Initialize disposable database
